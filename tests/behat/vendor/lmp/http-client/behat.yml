@@ -1,0 +1,19 @@
+default:
+    testers:
+        rerun_cache: ~
+
+    extensions:
+        Roave\BehatPsrContainer\PsrContainerExtension:
+            container: 'tests/Functional/config/container.php'
+
+    suites:
+        http-client-tests:
+            local_coverage_enabled: true
+            paths: ['%paths.base%/tests/Functional']
+            services: '@psr_container'
+            contexts:
+                - LMP\HttpClient\Tests\Functional\Context\FeatureContext:
+                      - "@lmp.logging.logger.main"
+
+    gherkin:
+        cache: ~

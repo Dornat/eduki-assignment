@@ -1,0 +1,62 @@
+{
+    "name": "lmp/integration-tests",
+    "description": "LMP integration tests",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Eduki Team",
+            "email": "it@eduki.com"
+        }
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0.0",
+        "ext-json": "*",
+        "lmp/common-api-tests": "^6.2 || v6.2.x-dev",
+        "lmp/json": "^1.0",
+        "behat/behat": "3.12.x-dev",
+        "guzzlehttp/guzzle": "^7.4",
+        "phpunit/phpunit": "^9.6"
+    },
+    "require-dev": {
+        "lmp/micro-http": "^6.2 || v6.2.x-dev",
+        "lmp/api-tests": "^6.2 || v6.2.x-dev",
+        "lmp/micro-logging": "^6.2 || v6.2.x-dev",
+        "lmp/coding-standard": "^2.0",
+        "roave/security-advisories": "dev-master",
+        "roave/behat-psr11extension": "^2.1",
+        "matthiasnoback/behat-local-code-coverage-extension": "0.*"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../LMP/*",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../LMP/*/*",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-master": "v6.2.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "LMP\\IntegrationTests\\": "src",
+            "LMP\\IntegrationTests\\Tests\\": "tests"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    }
+}

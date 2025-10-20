@@ -1,0 +1,22 @@
+version: "3"
+
+services:
+    tests:
+        image: "registry.lehrermarktplatz.de/behat:php-8.2"
+        command: ["--format", "junit", "-o", "/tmp/tests/reports/coverage"]
+        environment:
+            LOG_FLUSH_IMMEDIATELY: 1
+            LOG_FORMAT: "plain"
+        user: "$UID:$GID"
+        volumes:
+            - ".:/tmp"
+        depends_on:
+            - users
+
+    users:
+        image: rodolpheche/wiremock
+        volumes:
+          - ./tests/Functional/mappings:/home/wiremock/mappings
+        command:
+          - --disable-banner
+          - --local-response-templating

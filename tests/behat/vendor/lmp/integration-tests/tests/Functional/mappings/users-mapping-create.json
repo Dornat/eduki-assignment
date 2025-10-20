@@ -1,0 +1,14 @@
+{
+    "request": {
+        "method": "POST",
+        "url": "/create"
+    },
+    "response": {
+        "status": 200,
+        "body": "{\"request_body\": { \"username\": \"{{ jsonPath request.body '$.username'}}\", \"slug\": \"{{ jsonPath request.body '$.slug'}}\", \"email\": \"{{ jsonPath request.body '$.email'}}\", \"password\": \"{{ jsonPath request.body '$.password'}}\", \"enabled\": {{ jsonPath request.body '$.enabled'}}, \"locked\": {{ jsonPath request.body '$.locked'}}, \"salt\": \"{{ jsonPath request.body '$.salt'}}\" }, \"id\": 1}",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "transformers": ["response-template"]
+    }
+}

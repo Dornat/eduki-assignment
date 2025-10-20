@@ -1,0 +1,17 @@
+default:
+    testers:
+        rerun_cache: ~
+
+    extensions:
+        BehatLocalCodeCoverage\LocalCodeCoverageExtension:
+            target_directory: '%paths.base%/tests/reports/coverage'
+
+    suites:
+        common-api-tests:
+            local_coverage_enabled: true
+            paths: ['%paths.base%/tests/Functional']
+            contexts:
+                - LMP\CommonApiTests\Tests\Functional\Context\FeatureContext
+
+    gherkin:
+        cache: ~

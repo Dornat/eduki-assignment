@@ -1,0 +1,84 @@
+parameters:
+    http_max_attempts: 1
+    http_retry_interval: 500
+    http_retry_non_idempotent_requests: false
+    http_max_curl_instances: 1
+    http_connect_timeout: 1
+    http_read_timeout: 1
+    http_timeout: 1
+    server.enable_coroutine_hooks: false
+
+services:
+    lmp.http_client.transfer.retry.decider.default:
+        class: LMP\HttpClient\Transfer\Middleware\DefaultRetryDecider
+        factory: ['LMP\HttpClient\Transfer\Middleware\DefaultRetryDecider', "decide"]
+        arguments:
+            - "@lmp.logging.logger.main"
+            - "%http_max_attempts%"
+            - "%http_retry_non_idempotent_requests%"
+
+    lmp.http_client.transfer.retry.interval.default:
+        class: LMP\HttpClient\Transfer\Middleware\DefaultRetryDecider
+        factory: ['LMP\HttpClient\Transfer\Middleware\DefaultRetryDecider', "getInterval"]
+        arguments:
+            - "%http_retry_interval%"
+
+    lmp.http_client.middleware.prepare_body:
+        class: GuzzleHttp\Middleware
+        factory: ['GuzzleHttp\Middleware', "prepareBody"]
+        tags:
+            - "http_client.middleware"
+
+#    lmp.http_client.middleware.dns_cache:
+#        class: LMP\HttpClient\Transfer\Middleware\Request\DNSCacheMiddleware
+#        factory: ['LMP\HttpClient\Transfer\Middleware\Request\DNSCacheMiddleware', "create"]
+#        tags:
+#            - "http_client.middleware"
+
+    lmp.http_client.middleware.http_errors:
+        class: GuzzleHttp\Middleware
+        factory: ['GuzzleHttp\Middleware', "httpErrors"]
+        tags:
+            - "http_client.middleware"
+
+    lmp.http_client.middleware.retry:
+        class: GuzzleHttp\Middleware
+        factory: ['GuzzleHttp\Middleware', "retry"]
+        arguments:
+            - "@lmp.http_client.transfer.retry.decider.default"
+            - "@lmp.http_client.transfer.retry.interval.default"
+        tags:
+            - "http_client.middleware"
+
+    lmp.http_client.curl_handle_factory:
+        class: LMP\HttpClient\Transfer\CurlFactory
+        arguments:
+            - "%http_max_curl_instances%"
+            - "%server.enable_coroutine_hooks%"
+
+    lmp.http_client.handler.default:
+        class: GuzzleHttp\Handler\CurlHandler
+        arguments:
+            -
+                handle_factory: "@lmp.http_client.curl_handle_factory"
+
+    lmp.http_client.handler_stack:
+        class: GuzzleHttp\HandlerStack
+        arguments:
+            - "@lmp.http_client.handler.default"
+
+    lmp.http_client.http.default:
+        class: GuzzleHttp\Client
+        arguments:
+            -
+                handler: "@lmp.http_client.handler_stack"
+                http_errors: true
+                timeout: "%http_timeout%"
+                connect_timeout: "%http_connect_timeout%"
+                read_timeout: "%http_read_timeout%"
+
+inflectors:
+    lmp.http_client.inflector.middlewares:
+        type: GuzzleHttp\HandlerStack
+        class: LMP\HttpClient\Inflector\HandlerMiddlewaresInflector
+        method: "registerMiddlewares"

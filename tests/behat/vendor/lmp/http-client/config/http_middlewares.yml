@@ -1,0 +1,17 @@
+services:
+    lmp.http_client.middleware.request.credentials:
+        class: LMP\HttpClient\Transfer\Middleware\Request\CredentialsMiddleware
+        factory: ['LMP\HttpClient\Transfer\Middleware\Request\CredentialsMiddleware', "create"]
+        arguments:
+            - "@lmp.http.request_context"
+        tags:
+            - "http_client.middleware"
+
+    lmp.http_client.middleware.request.user_agent:
+        class: LMP\HttpClient\Transfer\Middleware\Request\UserAgentMiddleware
+        factory: ['LMP\HttpClient\Transfer\Middleware\Request\UserAgentMiddleware', "create"]
+        arguments:
+            - "%kernel.app_name%"
+            - "%kernel.app_version%"
+        tags:
+            - "http_client.middleware"

@@ -1,0 +1,64 @@
+{
+    "name": "lmp/http-client",
+    "description": "Middlewares for guzzle client",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Eduki Team",
+            "email": "it@eduki.com"
+        }
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0.0",
+        "ext-json": "*",
+        "ext-curl": "*",
+        "guzzlehttp/guzzle": "^7.4",
+        "behat/behat": "3.12.x-dev",
+        "monolog/monolog": "^2.0",
+        "psr/log": "^1.0",
+        "psr/http-message": "^1.1"
+    },
+    "require-dev": {
+        "lmp/micro-logging": "^6.2 || v6.2.x-dev",
+        "lmp/api-tests": "^6.2 || v6.2.x-dev",
+        "lmp/micro-http": "^6.2 || v6.2.x-dev",
+        "lmp/coding-standard": "^2.0",
+        "phpunit/phpunit": "^9.6",
+        "roave/security-advisories": "dev-master",
+        "matthiasnoback/behat-local-code-coverage-extension": "0.*",
+        "roave/behat-psr11extension": "^2.1"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../LMP/*",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../LMP/*/*",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-master": "v6.2.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "LMP\\HttpClient\\": "src",
+            "LMP\\HttpClient\\Tests\\": "tests"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    }
+}

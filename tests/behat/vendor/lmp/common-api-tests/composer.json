@@ -1,0 +1,58 @@
+{
+    "name": "lmp/common-api-tests",
+    "description": "LMP Common API tests",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Eduki Team",
+            "email": "it@eduki.com"
+        }
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0.0",
+        "ext-json": "*",
+        "lmp/types": "^6.2 || v6.2.x-dev",
+        "lmp/json": "^1.0",
+        "sebastian/comparator": "^4.0",
+        "phpunit/phpunit": "^9.6",
+        "behat/behat": "3.12.x-dev"
+    },
+    "require-dev": {
+        "lmp/coding-standard": "^2.0",
+        "roave/security-advisories": "dev-master",
+        "matthiasnoback/behat-local-code-coverage-extension": "0.*"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../LMP/*",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../LMP/*/*",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-master": "v6.2.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "LMP\\CommonApiTests\\": "src",
+            "LMP\\CommonApiTests\\Tests\\": "tests"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    }
+}

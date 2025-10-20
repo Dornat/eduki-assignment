@@ -1,0 +1,7 @@
+include:
+    - 'https://ci-config.lehrermarktplatz.info/common/settings.yml'
+    - 'https://ci-config.lehrermarktplatz.info/common/before_script.yml'
+    - 'https://ci-config.lehrermarktplatz.info/common/after_script.yml'
+    - 'https://ci-config.lehrermarktplatz.info/stages/lint/codestyle.yml'
+    - 'https://ci-config.lehrermarktplatz.info/stages/lint/static.yml'
+    - 'https://ci-config.lehrermarktplatz.info/stages/test/coverage.yml'

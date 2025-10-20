@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<phpunit colors="true" bootstrap="vendor/autoload.php">
+    <testsuites>
+        <testsuite name="LMP Json Unit Tests Suite">
+            <directory>./tests/Unit</directory>
+        </testsuite>
+        <testsuite name="LMP Json Functional Tests Suite">
+            <directory>./tests/Functional</directory>
+        </testsuite>
+    </testsuites>
+
+    <filter>
+        <whitelist>
+            <directory>src</directory>
+        </whitelist>
+    </filter>
+</phpunit>

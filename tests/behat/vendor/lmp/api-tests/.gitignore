@@ -1,0 +1,12 @@
+.ssh/
+.idea/
+.phan/
+vendor/
+coverage/
+/tests/reports/
+.php_cs.cache
+.php-cs-fixer.cache
+composer.lock
+.phpunit.result.cache
+lmp_secret_key
+docker-compose.yml

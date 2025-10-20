@@ -1,0 +1,24 @@
+services:
+    lmp.http_client.logging.formatter.default:
+        class: GuzzleHttp\MessageFormatter
+        arguments:
+            - '"{method}" request to {host} ("{target}"). Response: "{code}". Errors: "{error}".'
+
+    lmp.http_client.middleware.log:
+        class: GuzzleHttp\Middleware
+        factory: ['GuzzleHttp\Middleware', "log"]
+        arguments:
+            - "@lmp.logging.logger.http"
+            - "@lmp.http_client.logging.formatter.default"
+            - "debug"
+        tags:
+            - "http_client.middleware"
+
+    lmp.http_client.middleware.request.log_level:
+        class: LMP\HttpClient\Transfer\Middleware\Request\RequestHeadersProxyMiddleware
+        factory: ['LMP\HttpClient\Transfer\Middleware\Request\RequestHeadersProxyMiddleware', "create"]
+        arguments:
+            - "@lmp.http.request_context"
+            - "x-log-level"
+        tags:
+            - "http_client.middleware"

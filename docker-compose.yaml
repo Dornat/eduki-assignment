@@ -33,5 +33,11 @@ services:
     ports:
       - "3313:3306"
 
+  tests:
+    image: "eduki/php-vouchers-assignment:latest"
+    command: [ "-s", "basic"]
+    environment:
+      APP_BASE_URL: "http://nginx"
+
 volumes:
   mysql_data:

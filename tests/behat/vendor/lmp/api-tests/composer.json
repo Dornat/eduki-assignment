@@ -1,0 +1,58 @@
+{
+    "name": "lmp/api-tests",
+    "description": "Basic gherkin steps definitions for Behat framework",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Eduki Team",
+            "email": "it@eduki.com"
+        }
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0.0",
+        "ext-json": "*",
+        "behat/behat": "3.12.x-dev",
+        "lmp/integration-tests": "^6.2 || v6.2.x-dev",
+        "lmp/common-api-tests": "^6.2 || v6.2.x-dev",
+        "lmp/http-client": "^6.2 || v6.2.x-dev",
+        "lmp/json": "^1.0"
+    },
+    "require-dev": {
+        "lmp/coding-standard": "^2.0",
+        "phpunit/phpunit": "^9.6",
+        "roave/security-advisories": "dev-master"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../LMP/*",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../LMP/*/*",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-master": "v6.2.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "LMP\\ApiTests\\": "src",
+            "LMP\\ApiTests\\Tests\\": "tests"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    }
+}

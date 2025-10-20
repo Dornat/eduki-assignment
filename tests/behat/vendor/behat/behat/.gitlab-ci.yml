@@ -1,0 +1,9 @@
+variables:
+    DOCKER_IMAGE_NAME: "behat"
+
+include:
+    - 'https://ci-config.lehrermarktplatz.info/common/build_microservice_settings.yml'
+    - 'https://ci-config.lehrermarktplatz.info/common/before_script.yml'
+    - 'https://ci-config.lehrermarktplatz.info/common/after_script.yml'
+    - 'https://ci-config.lehrermarktplatz.info/stages/package/build_phar.yml'
+    - 'https://ci-config.lehrermarktplatz.info/stages/package/publish.yml'

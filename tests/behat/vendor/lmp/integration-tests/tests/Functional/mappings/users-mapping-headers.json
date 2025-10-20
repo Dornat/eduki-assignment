@@ -1,0 +1,11 @@
+{
+    "request": {
+        "method": "GET",
+        "url": "/1"
+    },
+    "response": {
+        "status": 200,
+        "body": "{{request.headers}}",
+        "transformers": ["response-template"]
+    }
+}

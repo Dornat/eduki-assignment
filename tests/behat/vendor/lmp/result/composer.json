@@ -1,0 +1,34 @@
+{
+    "name": "lmp/result",
+    "description": "Result struct for LMP projects",
+    "type": "library",
+    "require": {
+        "php": ">=7.4.0",
+        "lmp/types": "^6.0"
+    },
+    "require-dev": {
+        "lmp/coding-standard": "^1.0",
+        "roave/security-advisories": "dev-master"
+    },
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "LMP Team",
+            "email": "it@lehrermarktplatz.de"
+        }
+    ],
+    "minimum-stability": "stable",
+    "scripts": {
+        "post-install-cmd": "access-modifier vendor",
+        "post-update-cmd": "access-modifier vendor"
+    },
+    "autoload": {
+        "psr-4": {
+            "LMP\\Result\\": "src",
+            "LMP\\Result\\Tests\\": "tests"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    }
+}

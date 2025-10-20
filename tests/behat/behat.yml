@@ -1,0 +1,29 @@
+default:
+    testers:
+        rerun_cache: ~
+
+    extensions:
+        LMP\Vouchers\Tests\Extension\CleanOutputExtension: ~
+    formatters:
+        clean_pretty:
+            output_decorate: true
+
+    suites:
+        basic:
+            paths: ['%paths.base%/tests/Functional/suites/basic.feature']
+            contexts:
+                - 'LMP\Vouchers\Tests\Functional\Context\FeatureContext'
+        percent:
+            paths: ['%paths.base%/tests/Functional/suites/percent.feature']
+            contexts:
+                - 'LMP\Vouchers\Tests\Functional\Context\FeatureContext'
+        discountable:
+            paths: ['%paths.base%/tests/Functional/suites/discountable.feature']
+            contexts:
+                - 'LMP\Vouchers\Tests\Functional\Context\FeatureContext'
+        leftover:
+            paths: ['%paths.base%/tests/Functional/suites/leftover.feature']
+            contexts:
+                - 'LMP\Vouchers\Tests\Functional\Context\FeatureContext'
+    gherkin:
+        cache: ~

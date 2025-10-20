@@ -1,0 +1,8 @@
+services:
+    lmp.http_client.middleware.request.uid:
+        class: LMP\HttpClient\Transfer\Middleware\Request\RequestUIDMiddleware
+        factory: ['LMP\HttpClient\Transfer\Middleware\Request\RequestUIDMiddleware', "create"]
+        arguments:
+            - "@lmp.http.request_context"
+        tags:
+            - "http_client.middleware"

@@ -1,0 +1,8 @@
+.idea/
+vendor/
+/.php_cs.cache
+composer.lock
+/.phpunit.result.cache
+/.phan/
+/coverage/
+tests/reports/
